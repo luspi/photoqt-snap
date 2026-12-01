@@ -1,0 +1,28 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index bf156a0ce..cdb1f6b49 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -792,6 +792,7 @@ if(_WITH_GRAPHICSMAGICK)
+     list(APPEND STATUS_FORMATS_ENABLED "Graphicsmagick")
+     target_include_directories(photoqt PRIVATE "${MAGICK++_INCLUDE_DIR}")
+     target_compile_definitions(photoqt PRIVATE PQMGRAPHICSMAGICK)
++    target_link_libraries(photoqt PRIVATE "GraphicsMagick")
+     target_link_libraries(photoqt PRIVATE "GraphicsMagick++")
+ else()
+     if(WITH_GRAPHICSMAGICK)
+diff --git a/cplusplus/main.cpp b/cplusplus/main.cpp
+index e63885e72..b8625f9b2 100644
+--- a/cplusplus/main.cpp
++++ b/cplusplus/main.cpp
+@@ -410,8 +410,10 @@ int main(int argc, char **argv) {
+     vips_shutdown();
+ #endif
+ 
+-#if defined(PQMGRAPHICSMAGICK) || defined(PQMIMAGEMAGICK)
++#if defined(PQMIMAGEMAGICK)
+     Magick::TerminateMagick();
++#elif defined(PQMGRAPHICSMAGICK)
++    MagickLib::DestroyMagick();
+ #endif
+ 
+     return currentExitCode;
