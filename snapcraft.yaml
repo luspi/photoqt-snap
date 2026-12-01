@@ -69,7 +69,7 @@ slots:
 parts:
   photoqt-extensions:
     plugin: cmake
-    source: https://photoqt.org/downloads/extensions/photoqt-extensions-5.4.tar.gz
+    source: https://photoqt.org/downloads/extensions/photoqt-extensions-5.5.tar.gz
     parse-info:
       - usr/share/metainfo/org.photoqt.Extensions.metainfo.xml
     cmake-parameters:
@@ -82,7 +82,7 @@ parts:
 
   photoqt:
     plugin: cmake
-    source: https://photoqt.org/downloads/source/photoqt-5.4.1.tar.gz
+    source: https://photoqt.org/downloads/source/photoqt-5.5.tar.gz
     parse-info:
       - usr/share/metainfo/org.photoqt.PhotoQt.metainfo.xml
     override-build: |
@@ -115,6 +115,7 @@ parts:
       - -DWITH_PHOTOSPHERE=ON
       - -DWITH_EXTENSIONS_SUPPORT=ON
       - -DWITH_FFMPEGTHUMBNAILER=ON
+      - -DWITH_OPENSLIDE=ON
     build-packages:
       - libexiv2-dev
       - libexpat1-dev
@@ -139,6 +140,7 @@ parts:
       - libssl-dev
       - libavfilter9
       - libmagick++-dev
+      - libopenslide-dev
     stage-packages:
       - libheif1
       - libjpeg8
@@ -160,3 +162,4 @@ parts:
       - ffmpegthumbnailer
       - libssl3t64
       - libavfilter9
+      - libopenslide0
