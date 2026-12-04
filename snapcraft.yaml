@@ -66,6 +66,10 @@ slots:
     bus: session
     name: org.photoqt.PhotoQt
 
+layout:
+  /usr/lib/x86_64-linux-gnu/PhotoQt/extensions:
+    bind: $SNAP/usr/lib/x86_64-linux-gnu/PhotoQt/extensions
+
 parts:
   photoqt-extensions:
     plugin: cmake
@@ -84,14 +88,14 @@ parts:
     plugin: cmake
     source: https://photoqt.org/downloads/source/photoqt-5.5.tar.gz
     override-pull: |
-      snapcraftctl pull
+      craftctl default
       patch -p1 < $SNAPCRAFT_PROJECT_DIR/patches/fix-graphicsmagick-cleanup.patch
     parse-info:
       - usr/share/metainfo/org.photoqt.PhotoQt.metainfo.xml
     override-build: |
       ln -sf /usr/include/GraphicsMagick/Magick++ /usr/include/Magick++
       ln -sf /usr/include/GraphicsMagick/magick /usr/include/magick
-      snapcraftctl build
+      craftctl default
     cmake-parameters:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/usr
